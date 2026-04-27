@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import mongoose from "mongoose";
 import authRoute from "./routes/authRoute.js"
+import adminRoute from './routes/adminRoutes.js'
 
 dotenv.config()
 const app = express()
@@ -14,5 +15,6 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.log(err));
 
   app.use('/api/auth',authRoute)
+  app.use('/api/admin',adminRoute)
 
 export default app 
