@@ -45,7 +45,7 @@ export const uploadAndProcessPDF = async (req, res) => {
     }
 
     res.json({
-      message: "PDF processed successfully",
+      message: "PDF parsed successfully",
       totalChunks
     });
 
