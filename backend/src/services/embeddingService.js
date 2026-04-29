@@ -1,12 +1,16 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import dotenv from "dotenv";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+import { HfInference } from "@huggingface/inference";
+dotenv.config()
+
+
+const hf = new HfInference(process.env.HF_API_KEY);
 
 export const generateEmbedding = async (text) => {
-  const model = genAI.getGenerativeModel({
-    model: "text-embedding-004"
+  const result = await hf.featureExtraction({
+    model: "sentence-transformers/all-MiniLM-L6-v2",
+    inputs: text,
   });
 
-  const result = await model.embedContent(text);
-  return result.embedding.values;
+  return result;
 };

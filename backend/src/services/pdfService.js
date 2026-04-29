@@ -1,23 +1,20 @@
 import fs from "fs";
-import { createRequire } from "module";
-
-const require = createRequire(import.meta.url);
-
-const pdfParse = require("pdf-parse");
+import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf.mjs";
 
 export const extractPagesFromPDF = async (filePath) => {
-  const buffer = fs.readFileSync(filePath);
+  const data = new Uint8Array(fs.readFileSync(filePath));
+
+  const pdf = await pdfjsLib.getDocument({ data }).promise;
 
   const pages = [];
 
-  await pdfParse(buffer, {
-    pagerender: async (pageData) => {
-      const textContent = await pageData.getTextContent();
-      const text = textContent.items.map(item => item.str).join(" ");
-      pages.push(text);
-      return text;
-    }
-  });
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+
+    const text = content.items.map(item => item.str).join(" ");
+    pages.push(text);
+  }
 
   return pages;
 };
