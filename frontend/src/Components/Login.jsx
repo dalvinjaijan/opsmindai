@@ -25,10 +25,10 @@ export default function Login({ setShowLogin }) {
     event.preventDefault();
     let newUrl = url;
     if(isLogin === true){
-      newUrl += "/api/user/login"
+      newUrl += "/api/login"
     }
     else{
-      newUrl += "/api/user/register"
+      newUrl += "/api/register"
     }
     const response = await axios.post(newUrl, data);
 
