@@ -1,15 +1,55 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
+import { StoreContext } from "../Context/StoreContext";
+import axios from "axios";
 
 export default function Login({ setShowLogin }) {
+  const {url, setToken} = useContext(StoreContext);
+
   const [isLogin, setIsLogin] = useState(true);
+
+  const [data, setData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
+
+  const onChangeHandler = (event) => {
+    const name = event.target.name;
+    const value = event.target.value;
+    setData( data => ({...data, [name]: value}))
+  }
+
+  const onLogin = async(event) => {
+    event.preventDefault();
+    let newUrl = url;
+    if(isLogin === true){
+      newUrl += "/api/user/login"
+    }
+    else{
+      newUrl += "/api/user/register"
+    }
+    const response = await axios.post(newUrl, data);
+
+    if (response.data.success) {
+      setToken(response.data.token);
+      localStorage.setItem("token", response.data.token)
+      setShowLogin(false)
+    }
+    else{
+      alert(response.data.message)
+    }
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center absolute z-10 w-full bg-[#00000090]">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg shadow-blue-500/30 border-2 border-sky-200 p-8">
         <div className="flex justify-end">
-            <RxCross2 className="text-red-700 text-2xl cursor-pointer" onClick={()=>setShowLogin(false)}/>
+          <RxCross2
+            className="text-red-700 text-2xl cursor-pointer"
+            onClick={() => setShowLogin(false)}
+          />
         </div>
 
         <motion.h2
@@ -21,12 +61,15 @@ export default function Login({ setShowLogin }) {
           {isLogin ? "Login" : "Sign Up"}
         </motion.h2>
 
-        <form className="space-y-4">
+        <form onSubmit={onLogin} className="space-y-4">
           {!isLogin && (
             <input
               type="text"
               placeholder="Full Name"
               className="w-full p-3 border border-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
+              name="name"
+              value={data.name}
+              onChange={onChangeHandler}
             />
           )}
 
@@ -34,21 +77,19 @@ export default function Login({ setShowLogin }) {
             type="email"
             placeholder="Email"
             className="w-full p-3 border border-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
+            name="email"
+            value={data.email}
+            onChange={onChangeHandler}
           />
 
           <input
             type="password"
             placeholder="Password"
             className="w-full p-3 border border-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
+            name="password"
+            value={data.password}
+            onChange={onChangeHandler}
           />
-
-          {!isLogin && (
-            <input
-              type="password"
-              placeholder="Confirm Password"
-              className="w-full p-3 border border-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
-            />
-          )}
 
           <button
             type="submit"
