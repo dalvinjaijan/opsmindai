@@ -31,13 +31,16 @@ export default function Login({ setShowLogin }) {
       newUrl += "/api/register"
     }
     const response = await axios.post(newUrl, data);
+    console.log("response",response)
 
-    if (response.data.success) {
+
+    if (response.data.message==="user logged in successfully") {
       setToken(response.data.token);
       localStorage.setItem("token", response.data.token)
       setShowLogin(false)
     }
-    else{
+    else {
+      console.log("alert",response.data)
       alert(response.data.message)
     }
   }

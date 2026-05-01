@@ -14,7 +14,7 @@ mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("MongoDB Connected"))
   .catch(err => console.log(err));
 
-  app.use('/api/auth',authRoute)
+  app.use('/api',authRoute)
   app.use('/api/admin',adminRoute)
 
 export default app 

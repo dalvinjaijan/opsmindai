@@ -15,7 +15,7 @@ const register = async (req, res) => {
         password: hashedPassword,
         role
     })
-        res.json({message:"user registerd successfully",userDetails})
+        res.json({message:"user registered successfully",userDetails})
     } catch (error) {
         res.status(500).json({ message: error.message })
     }
@@ -25,22 +25,26 @@ const register = async (req, res) => {
 const login = async(req,res)=> {
     try {
         const { email, password } = req.body
+        console.log("email ",email)
+
         const userDetails = await User.findOne({ email })
+        console.log("user details",userDetails)         
         if (!userDetails) {
-             return res.status(400).json({ message: "User not found" });
+             return res.json({ message: "User not found" }); 
         }
         const isMatch = await bcrypt.compare(password, userDetails.password)
         if (!isMatch) {
-            return res.status(401).json({message:"Invalid credentials"})
+            return res.json({message:"Invalid credentials"})
         }
 
           const token = jwt.sign(
       { id: userDetails._id, role: userDetails.role },
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
-    );
+        );
+        console.log("token",token)
 
-    res.json({ token, role: userDetails.role });
+    res.json({ token, role: userDetails.role ,message:"user logged in successfully"});
 
   } catch (err) {
     res.status(500).json({ message: err.message });
