@@ -3,14 +3,18 @@ import logo from "../assets/logo.png";
 import { StoreContext } from "../Context/StoreContext";
 import { FaUserCircle } from "react-icons/fa";
 import { IoLogOutOutline } from "react-icons/io5";
+import { useNavigate } from "react-router-dom";
 
 
 const Navbar = ({ setShowLogin }) => {
   const {token,setToken} = useContext(StoreContext);
 
+  const navigate = useNavigate();
+
   const  Logout = () =>{
       localStorage.removeItem("token");
       setToken("");
+      navigate("/")
   }
   return (
     <div className=" shadow-xl flex">
