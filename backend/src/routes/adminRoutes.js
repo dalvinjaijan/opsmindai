@@ -6,6 +6,6 @@ import { uploadAndProcessPDF } from '../controllers/adminContoller.js'
 
 const router = express.Router()
 
-router.post('/upload', upload.single('file'),uploadAndProcessPDF)
+router.post('/upload', protect.authorize('admin').upload.single('file'),uploadAndProcessPDF)
 
 export default router
