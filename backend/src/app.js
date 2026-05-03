@@ -10,9 +10,10 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err));
+mongoose
+  .connect(process.env.M0NGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
 
   app.use('/api',authRoute)
   app.use('/api/admin',adminRoute)

@@ -1,8 +1,11 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import chatbot from '../assets/chatbot-1.png'
 import { IoSendSharp } from "react-icons/io5";
+import { StoreContext } from "../Context/StoreContext";
 
 const Content = () => {
+  const {token, setToken} =useContext(StoreContext)
+      
     return (
       <div className="flex flex-col justify-between h-150 w-10xl items-center align-middle">
         <h3 className="mt-20 text-4xl font-semibold">
