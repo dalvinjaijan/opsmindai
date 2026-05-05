@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { StoreContext } from "../Context/StoreContext";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function Login({ setShowLogin }) {
   const {url, setToken} = useContext(StoreContext);
-
+  const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
 
   const [data, setData] = useState({
@@ -33,11 +34,14 @@ export default function Login({ setShowLogin }) {
     const response = await axios.post(newUrl, data);
     console.log("response",response)
 
-
     if (response.data.message==="user logged in successfully") {
       setToken(response.data.token);
+      let role = response.data.role;
+      console.log(role);
       localStorage.setItem("token", response.data.token)
-      localStorage.setItem("name", response.data.name);
+      if(role === "admin") {
+        navigate("/adminpage");
+      }
       setShowLogin(false)
     }
     else {

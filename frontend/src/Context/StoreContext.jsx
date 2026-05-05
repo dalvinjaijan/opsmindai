@@ -13,11 +13,11 @@ const StoreContextProvider = (props) => {
     setToken
   };
 
- return (
-   <StoreContext.Provider value={contextValue}>
-     {props.children}
-   </StoreContext.Provider>
- );
+  return (
+    <StoreContext.Provider value={contextValue}>
+      {props.children}
+    </StoreContext.Provider>
+  );
 }
 
 export default StoreContextProvider;

@@ -4,7 +4,7 @@ import Content from './Content'
 import Login from './Login'
 
 const Home = () => {
-    const [showLogin,setShowLogin] = useState(false)
+    const [showLogin, setShowLogin] = useState(false)
     return (
       <div>
         {showLogin ? <Login setShowLogin={setShowLogin} /> : <></>}
