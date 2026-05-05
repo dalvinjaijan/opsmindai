@@ -6,7 +6,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 export default function Login({ setShowLogin }) {
-  const {url, setToken} = useContext(StoreContext);
+  const { url, setToken, setUsername } = useContext(StoreContext);
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
 
@@ -19,37 +19,36 @@ export default function Login({ setShowLogin }) {
   const onChangeHandler = (event) => {
     const name = event.target.name;
     const value = event.target.value;
-    setData( data => ({...data, [name]: value}))
-  }
+    setData((data) => ({ ...data, [name]: value }));
+  };
 
-  const onLogin = async(event) => {
+  const onLogin = async (event) => {
     event.preventDefault();
     let newUrl = url;
-    if(isLogin === true){
-      newUrl += "/api/login"
-    }
-    else{
-      newUrl += "/api/register"
+    if (isLogin === true) {
+      newUrl += "/api/login";
+    } else {
+      newUrl += "/api/register";
     }
     const response = await axios.post(newUrl, data);
-    console.log("response",response)
+    console.log("response", response);
 
-    if (response.data.message==="user logged in successfully") {
+    if (response.data.message === "user logged in successfully") {
       setToken(response.data.token);
       let role = response.data.role;
       console.log(role);
-      localStorage.setItem("token", response.data.token)
-      if(role === "admin") {
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("name", response.data.name);
+      setUsername(localStorage.getItem("name"));
+      if (role === "admin") {
         navigate("/adminpage");
       }
-      setShowLogin(false)
+      setShowLogin(false);
+    } else {
+      console.log("alert", response.data);
+      alert(response.data.message);
     }
-    else {
-      console.log("alert",response.data)
-      alert(response.data.message)
-    }
-  }
-
+  };
   return (
     <div className="min-h-screen flex items-center justify-center absolute z-10 w-full bg-[#00000090]">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg shadow-blue-500/30 border-2 border-sky-200 p-8">

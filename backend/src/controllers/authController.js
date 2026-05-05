@@ -30,7 +30,7 @@ const login = async(req,res)=> {
         const userDetails = await User.findOne({ email })
         console.log("user details",userDetails)         
         if (!userDetails) {
-             return res.json({ message: "User not found" }); 
+            return res.json({ message: "User not found" }); 
         }
         const isMatch = await bcrypt.compare(password, userDetails.password)
         if (!isMatch) {
@@ -38,13 +38,13 @@ const login = async(req,res)=> {
         }
 
           const token = jwt.sign(
-      { id: userDetails._id, role: userDetails.role },
+      { id: userDetails._id, role: userDetails.role, name: userDetails.name },
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
         );
         console.log("token",token)
 
-    res.json({ token, role: userDetails.role ,message:"user logged in successfully"});
+    res.json({ token, role: userDetails.role ,message:"user logged in successfully", name: userDetails.name});
 
   } catch (err) {
     res.status(500).json({ message: err.message });

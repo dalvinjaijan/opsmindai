@@ -5,17 +5,16 @@ import { FaUserCircle } from "react-icons/fa";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 
-
 const Navbar = ({ setShowLogin }) => {
-  const {token,setToken} = useContext(StoreContext);
+  const { token, setToken, username } = useContext(StoreContext);
 
   const navigate = useNavigate();
 
-  const  Logout = () =>{
-      localStorage.removeItem("token");
-      setToken("");
-      navigate("/")
-  }
+  const Logout = () => {
+    localStorage.removeItem("token");
+    setToken("");
+    navigate("/");
+  };
   return (
     <div className=" shadow-xl flex">
       <div className="left w-1/2">
@@ -37,7 +36,14 @@ const Navbar = ({ setShowLogin }) => {
           </button>
         ) : (
           <div className="group relative">
-            <FaUserCircle className="text-5xl p-1 cursor-pointer" />
+            <div className="flex gap-2">
+              <FaUserCircle className="text-5xl p-1 cursor-pointer" />
+              <p className="text-gray-500">
+                Hello.. <br />
+                {username}
+              </p>
+            </div>
+
             <div className="absolute left-0 hidden z-10 group-hover:flex gap-2 bg-white outline-1 rounded">
               <ul>
                 <li className="flex gap-1 p-3 hover:bg-sky-100 cursor-pointer">

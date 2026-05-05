@@ -4,12 +4,12 @@ import { IoSendSharp } from "react-icons/io5";
 import { StoreContext } from "../Context/StoreContext";
 
 const Content = () => {
-  const {token, setToken} =useContext(StoreContext)
+  const { token, setToken, username } = useContext(StoreContext);
       
     return (
       <div className="flex flex-col justify-between h-150 w-10xl items-center align-middle">
         <h3 className="mt-20 text-4xl font-semibold">
-          Hi, <span className="text-sky-500">User</span> <br /> How can i
+          Hi, <span className="text-sky-500">{!token ? `User`: username}</span> <br /> How can i
           help you ?
         </h3>
         <img className="w-60 self-center" src={chatbot} alt="" />
