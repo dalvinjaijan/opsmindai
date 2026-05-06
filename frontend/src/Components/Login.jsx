@@ -4,9 +4,10 @@ import { RxCross2 } from "react-icons/rx";
 import { StoreContext } from "../Context/StoreContext";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { api } from "../utils/axiosConfig";
 
 export default function Login({ setShowLogin }) {
-  const { url, setToken, setUsername } = useContext(StoreContext);
+  const { url, setToken, setUsername,setRole } = useContext(StoreContext);
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
 
@@ -26,19 +27,22 @@ export default function Login({ setShowLogin }) {
     event.preventDefault();
     let newUrl = url;
     if (isLogin === true) {
-      newUrl += "/api/login";
+      newUrl += "/api/auth/login";
     } else {
-      newUrl += "/api/register";
+      newUrl += "/api/auth/register";
     }
-    const response = await axios.post(newUrl, data);
+    const response = await api.post(newUrl, data);
     console.log("response", response);
 
     if (response.data.message === "user logged in successfully") {
       setToken(response.data.token);
+      setRole(response.data.role)
       let role = response.data.role;
       console.log(role);
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("name", response.data.name);
+      localStorage.setItem("role", role);
+
       setUsername(localStorage.getItem("name"));
       if (role === "admin") {
         navigate("/adminpage");

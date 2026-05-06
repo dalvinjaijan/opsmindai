@@ -6,12 +6,16 @@ export const StoreContext = createContext(null);
 const StoreContextProvider = (props) => {
     const url = import.meta.env.VITE_BACKEND_API;
     const [token, setToken] = useState("")
-    const [username, setUsername] = useState("")
+  const [username, setUsername] = useState("")
+    const [role, setRole] = useState("user")
+  
 
     useEffect(()=>{
       if(localStorage.getItem("token")){
         setToken(localStorage.getItem("token"));
         setUsername(localStorage.getItem("name"))
+        setRole(localStorage.getItem("role"))
+
       }
     },[])
 
@@ -20,7 +24,9 @@ const StoreContextProvider = (props) => {
     token,
     setToken,
     username,
-    setUsername
+    setUsername,
+    role,
+    setRole
   };
 
   return (

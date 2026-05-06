@@ -4,16 +4,28 @@ import { StoreContext } from "../Context/StoreContext";
 import { FaUserCircle } from "react-icons/fa";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
+import { logoutApi } from "../api/commonApi";
 
 const Navbar = ({ setShowLogin }) => {
   const { token, setToken, username } = useContext(StoreContext);
 
   const navigate = useNavigate();
 
-  const Logout = () => {
-    localStorage.removeItem("token");
+  const Logout = async() => {
+    try {
+      const response = await logoutApi()
+      if (response.message !== "Logged out successfully") {
+        alert("something got wrong")
+      return
+
+      }
+       localStorage.removeItem("token");
     setToken("");
     navigate("/");
+    } catch (error) {
+      console.log(error)
+    }
+   
   };
   return (
     <div className=" shadow-xl flex">
