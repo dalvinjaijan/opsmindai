@@ -1,20 +1,28 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import logo from "../assets/logo.png";
 import { StoreContext } from "../Context/StoreContext";
 import { FaUserCircle } from "react-icons/fa";
 import { IoLogOutOutline } from "react-icons/io5";
-import { useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
 const Navbar = ({ setShowLogin }) => {
-  const { token, setToken, username } = useContext(StoreContext);
+  const { token, setToken, username, roles } = useContext(StoreContext);
 
   const navigate = useNavigate();
 
   const Logout = () => {
     localStorage.removeItem("token");
     setToken("");
+    window.location.reload();
     navigate("/");
   };
+  let Adminpage = () =>{
+    if (roles === "admin") {
+      return true;
+    }
+  }
+  let adminpage = Adminpage()
+
   return (
     <div className=" shadow-xl flex">
       <div className="left w-1/2">
@@ -22,9 +30,16 @@ const Navbar = ({ setShowLogin }) => {
       </div>
       <div className="right flex justify-center items-center gap-20 w-1/2">
         <ul className="flex gap-10 text-gray-600">
-          <li className="cursor-pointer">Home</li>
-          <li className="cursor-pointer">About</li>
-          <li className="cursor-pointer">Contact Us</li>
+          <Link to="/" className="cursor-pointer">
+            Home
+          </Link>
+          <Link to="/about" className="cursor-pointer">
+            About
+          </Link>
+          <Link to="/contact" className="cursor-pointer">
+            Contact Us
+          </Link>
+          {adminpage ? <Link to="/adminpage" className="cursor-pointer">Admin page</Link>: <></>}
         </ul>
         {!token ? (
           <button
