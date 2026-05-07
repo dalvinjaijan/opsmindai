@@ -3,18 +3,34 @@ import logo from "../assets/logo.png";
 import { StoreContext } from "../Context/StoreContext";
 import { FaUserCircle } from "react-icons/fa";
 import { IoLogOutOutline } from "react-icons/io5";
+<<<<<<< HEAD
 import { Link, Navigate, useNavigate } from "react-router-dom";
+=======
+import { useNavigate } from "react-router-dom";
+import { logoutApi } from "../api/commonApi";
+>>>>>>> 050e533222632fcf1447deef5a8a3b1551f11e29
 
 const Navbar = ({ setShowLogin }) => {
   const { token, setToken, username, roles } = useContext(StoreContext);
 
   const navigate = useNavigate();
 
-  const Logout = () => {
-    localStorage.removeItem("token");
+  const Logout = async() => {
+    try {
+      const response = await logoutApi()
+      if (response.message !== "Logged out successfully") {
+        alert("something got wrong")
+      return
+
+      }
+       localStorage.removeItem("token");
     setToken("");
     window.location.reload();
     navigate("/");
+    } catch (error) {
+      console.log(error)
+    }
+   
   };
   let Adminpage = () =>{
     if (roles === "admin") {

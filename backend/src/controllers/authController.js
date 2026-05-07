@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs"
 import User from '../models/userSchema.js'
 import jwt from 'jsonwebtoken'
+import { generateAccessToken, generateRefreshToken } from "../utils/tokenServices.js"
 const register = async (req, res) => {
     try {
     const { name, email, password, role } = req.body
@@ -37,21 +38,28 @@ const login = async(req,res)=> {
             return res.json({message:"Invalid credentials"})
         }
 
-          const token = jwt.sign(
-      { id: userDetails._id, role: userDetails.role, name: userDetails.name },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
-        );
-        console.log("token",token)
+        const accessToken = generateAccessToken(res,userDetails)
+        generateRefreshToken(res,userDetails)
 
-    res.json({ token, role: userDetails.role ,message:"user logged in successfully", name: userDetails.name});
+        
+
+    res.json({ token:accessToken, role: userDetails.role ,message:"user logged in successfully", name: userDetails.name});
 
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 }
 
+const logout = (req, res) => {
+     console.log("logout")
+  res.clearCookie("accessToken");
+  res.clearCookie("refreshToken");
+
+  res.json({ message: "Logged out successfully" });
+};
+
 export {
     register,
-    login
+    login,
+    logout
 }
