@@ -3,15 +3,13 @@ import logo from "../assets/logo.png";
 import { StoreContext } from "../Context/StoreContext";
 import { FaUserCircle } from "react-icons/fa";
 import { IoLogOutOutline } from "react-icons/io5";
-<<<<<<< HEAD
+
 import { Link, Navigate, useNavigate } from "react-router-dom";
-=======
-import { useNavigate } from "react-router-dom";
+
 import { logoutApi } from "../api/commonApi";
->>>>>>> 050e533222632fcf1447deef5a8a3b1551f11e29
 
 const Navbar = ({ setShowLogin }) => {
-  const { token, setToken, username, roles } = useContext(StoreContext);
+  const { token, setToken, username, roles ,setRole,setUsername} = useContext(StoreContext);
 
   const navigate = useNavigate();
 
@@ -23,8 +21,16 @@ const Navbar = ({ setShowLogin }) => {
       return
 
       }
-       localStorage.removeItem("token");
-    setToken("");
+      localStorage.removeItem("token");
+      localStorage.removeItem("name");
+       localStorage.removeItem("role");
+      
+      
+      setToken("");
+      setRole("");
+    setUsername("");
+      
+      
     window.location.reload();
     navigate("/");
     } catch (error) {

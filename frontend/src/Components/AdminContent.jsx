@@ -53,13 +53,14 @@ onChange={(e) => {
 />
 
 <IoMdCloudUpload 
-  onClick={() => fileInputRef.current.click()} 
-  className='text-blue-700 m-auto text-6xl cursor-pointer'
+  className='text-blue-700 m-auto text-6xl '
             />
             
             <p className='text-center'>Click or Drop PDF here</p>
             <div className='flex justify-center mt-5'>
-              <button type="button" className='bg-blue-700 text-white text-xl font-semibold px-10 py-1 rounded-4xl border-4 border-blue-300 cursor-pointer'>Upload PDF</button>
+              <button type="button"
+  onClick={() => fileInputRef.current.click()} 
+                className='bg-blue-700 text-white text-xl font-semibold px-10 py-1 rounded-4xl border-4 border-blue-300 cursor-pointer'>Upload PDF</button>
             </div>
             
           </div>
