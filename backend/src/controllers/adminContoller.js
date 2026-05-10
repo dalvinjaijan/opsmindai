@@ -4,15 +4,34 @@ import { detectHeadingsWithPositions } from "../utils/headingDetector.js";
 import { mapChunkToSection } from "../utils/mapChunkToSection.js";
 import { generateEmbedding } from "../services/embeddingService.js";
 import Chunk from "../models/Chunk.js";
+import Document from "../models/document.js";
+
+import { uploadPDFToS3 } from "../config/s3Service.js";
 
 export const uploadAndProcessPDF = async (req, res) => {
   try {
-      const filePath = req.file.path;
-      console.log("file ",req.file.path)
+      if (!req.file) {
+      return res.status(400).json({
+        message: "No PDF uploaded"
+      });
+    }
+    const s3Result = await uploadPDFToS3(req.file);
+    console.log("s3 url",s3Result)
     const documentName = req.file.originalname;
     const documentId = documentName.replace(".pdf", "");
 
-    const pages = await extractPagesFromPDF(filePath);
+     const savedDocument = await Document.create({
+
+      documentId,
+
+      documentName,
+
+      pdfUrl: s3Result.fileUrl,
+
+      s3Key: s3Result.fileName
+    });
+
+    const pages = await extractPagesFromPDF(req.file.buffer);
 
     let totalChunks = 0;
 
@@ -52,4 +71,4 @@ export const uploadAndProcessPDF = async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
-};
+}; 
