@@ -72,3 +72,25 @@ export const uploadAndProcessPDF = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 }; 
+
+export const getAllDocuments = async (req, res) => {
+
+  try {
+
+    const documents = await Document.find()
+      .sort({ createdAt: -1 });
+      console.log("documents",documents)
+
+    res.json({
+      success: true,
+      documents
+    });
+
+  } catch (err) {
+
+    res.status(500).json({
+      success: false,
+      message: err.message
+    });
+  }
+};
