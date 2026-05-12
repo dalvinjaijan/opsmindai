@@ -20,7 +20,7 @@ export const uploadAndProcessPDF = async (req, res) => {
     const documentName = req.file.originalname;
     const documentId = documentName.replace(".pdf", "");
 
-     const savedDocument = await Document.create({
+    const savedDocument = await Document.create({
 
       documentId,
 

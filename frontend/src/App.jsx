@@ -4,6 +4,7 @@ import {BrowserRouter, Routes, Route, Link} from "react-router-dom"
 import Adminpage from './Components/Adminpage';
 import About from './Components/About';
 import Contact from './Components/Contact';
+import Documents from './Components/Documents';
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/adminpage" element={<Adminpage />} />
+        <Route path="/documents" element={<Documents />} />
       </Routes>
     </BrowserRouter>
   );
