@@ -2,6 +2,7 @@ import React from 'react'
 import { useRef } from 'react';
 import { IoMdCloudUpload } from "react-icons/io";
 import { uploadPdfApi } from '../api/adminApi';
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
 const Content = () => {
 
@@ -41,29 +42,38 @@ const uploadpdf = async (file) => {
         </h1>
         <div className="main-container h-70 w-2/5 m-auto shadow-lg shadow-blue-500/50 border-2 border-sky-200 rounded-xl flex items-center justify-center">
           <div className="dotedcontainer bg-sky-100 h-55 w-11/12 rounded-xl p-8 border-2 border-dotted border-indigo-500">
-<input 
-  type="file" 
-  accept="application/pdf" 
-  ref={fileInputRef} 
-  style={{ display: "none" }} 
-onChange={(e) => {
-    console.log("INPUT CHANGE TRIGGERED");
-    handleFileChange(e);
-  }}
-/>
-
-<IoMdCloudUpload 
-  className='text-blue-700 m-auto text-6xl '
+            <input
+              type="file"
+              accept="application/pdf"
+              ref={fileInputRef}
+              style={{ display: "none" }}
+              onChange={(e) => {
+                console.log("INPUT CHANGE TRIGGERED");
+                handleFileChange(e);
+              }}
             />
-            
-            <p className='text-center'>Click or Drop PDF here</p>
-            <div className='flex justify-center mt-5'>
-              <button type="button"
-  onClick={() => fileInputRef.current.click()} 
-                className='bg-blue-700 text-white text-xl font-semibold px-10 py-1 rounded-4xl border-4 border-blue-300 cursor-pointer'>Upload PDF</button>
+
+            <IoMdCloudUpload className="text-blue-700 m-auto text-6xl " />
+
+            <p className="text-center">Click or Drop PDF here</p>
+            <div className="flex justify-center mt-5">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current.click()}
+                className="bg-blue-700 text-white text-xl font-semibold px-10 py-1 rounded-4xl border-4 border-blue-300 cursor-pointer"
+              >
+                Upload PDF
+              </button>
             </div>
-            
           </div>
+        </div>
+        <div className="flex justify-center mt-10">
+          <Link
+            to="/documents"
+            className="text-xl font-semibold bg-sky-600 text-white rounded-4xl px-10 py-2 border-4 border-sky-300"
+          >
+            View All Documents
+          </Link>
         </div>
       </div>
     );

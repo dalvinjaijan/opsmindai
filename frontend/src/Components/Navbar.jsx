@@ -19,19 +19,22 @@ const Navbar = ({ setShowLogin }) => {
       if (response.message !== "Logged out successfully") {
         alert("something got wrong")
       return
-
       }
       localStorage.removeItem("token");
       localStorage.removeItem("name");
-       localStorage.removeItem("role");
-      
+      localStorage.removeItem("role");
       
       setToken("");
       setRole("");
+
     setUsername("");
       
       
     navigate("/");
+
+
+
+
     } catch (error) {
       console.log(error)
     }

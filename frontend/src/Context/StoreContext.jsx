@@ -26,7 +26,6 @@ const StoreContextProvider = (props) => {
     setToken,
     username,
     setUsername,
-
     role,
     setRole
   };
