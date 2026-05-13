@@ -31,7 +31,6 @@ const Navbar = ({ setShowLogin }) => {
     setUsername("");
       
       
-    window.location.reload();
     navigate("/");
     } catch (error) {
       console.log(error)
