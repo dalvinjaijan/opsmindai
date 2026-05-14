@@ -40,19 +40,20 @@ export default function Login({ setShowLogin }) {
       setToken(response.data.token);
       setRole(response.data.role)
       let role = response.data.role;
-      console.log(role);
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("name", response.data.name);
       localStorage.setItem("role", role);
 
       setUsername(localStorage.getItem("name"));
       if (role === "admin") {
-        navigate("/adminpage");
+        navigate("/admin/adminpage");
       }
       setShowLogin(false);
     } else {
       console.log("alert", response.data);
       alert(response.data.message);
+        navigate("/");
+
     }
   };
   return (
