@@ -24,11 +24,25 @@ const Navbar = ({ setShowLogin }) => {
       localStorage.removeItem("token");
       localStorage.removeItem("name");
       localStorage.removeItem("role");
+<<<<<<< HEAD
 
       setToken("");
       setRole("");
 
       setUsername("");
+=======
+      
+      setToken("");
+      setRole("");
+
+    setUsername("");
+      
+      
+    navigate("/");
+
+
+
+>>>>>>> 0bd5f5669a4a1fd0c0e44eb1aab5a76c1b7eb6b4
 
       navigate("/");
     } catch (error) {
