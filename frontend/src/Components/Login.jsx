@@ -7,8 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../utils/axiosConfig";
 
 export default function Login({ setShowLogin }) {
-
-  const { url, setToken, setUsername,setRole } = useContext(StoreContext);
+  const { url, setToken, setUsername, setRole } = useContext(StoreContext);
 
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
@@ -22,7 +21,7 @@ export default function Login({ setShowLogin }) {
   const onChangeHandler = (event) => {
     const name = event.target.name;
     const value = event.target.value;
-    setData((data) => ({ ...data, [name]: value })); 
+    setData((data) => ({ ...data, [name]: value }));
   };
 
   const onLogin = async (event) => {
@@ -38,7 +37,7 @@ export default function Login({ setShowLogin }) {
 
     if (response.data.message === "user logged in successfully") {
       setToken(response.data.token);
-      setRole(response.data.role)
+      setRole(response.data.role);
       let role = response.data.role;
       console.log(role);
       localStorage.setItem("token", response.data.token);
@@ -47,9 +46,12 @@ export default function Login({ setShowLogin }) {
 
       setUsername(localStorage.getItem("name"));
       if (role === "admin") {
+        setShowLogin(false);
         navigate("/adminpage");
       }
-      setShowLogin(false);
+      else{
+        setShowLogin(false);
+      }
     } else {
       console.log("alert", response.data);
       alert(response.data.message);

@@ -9,37 +9,32 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { logoutApi } from "../api/commonApi";
 
 const Navbar = ({ setShowLogin }) => {
-  const { token, setToken, username, roles ,setRole,setUsername} = useContext(StoreContext);
+  const { token, setToken, username, role, setUsername } =
+    useContext(StoreContext);
 
   const navigate = useNavigate();
 
-  const Logout = async() => {
+  const Logout = async () => {
     try {
-      const response = await logoutApi()
+      const response = await logoutApi();
       if (response.message !== "Logged out successfully") {
-        alert("something got wrong")
-      return
+        alert("something got wrong");
+        return;
       }
       localStorage.removeItem("token");
       localStorage.removeItem("name");
       localStorage.removeItem("role");
-      navigate("/");
-      
+
       setToken("");
       setRole("");
+
       setUsername("");
 
+      navigate("/");
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-   
   };
-  let Adminpage = () =>{
-    if (roles === "admin") {
-      return true;
-    }
-  }
-  let adminpage = Adminpage()
 
   return (
     <div className=" shadow-xl flex">
@@ -48,16 +43,26 @@ const Navbar = ({ setShowLogin }) => {
       </div>
       <div className="right flex justify-center items-center gap-20 w-1/2">
         <ul className="flex gap-10 text-gray-600">
-          <Link to="/" className="cursor-pointer">
-            Home
-          </Link>
-          <Link to="/about" className="cursor-pointer">
-            About
-          </Link>
-          <Link to="/contact" className="cursor-pointer">
-            Contact Us
-          </Link>
-          {adminpage ? <Link to="/adminpage" className="cursor-pointer">Admin page</Link>: <></>}
+          {token && role == "admin" ? (
+            <Link
+              to="/adminpage"
+              className="cursor-pointer text-sky-500 border-2 px-10 py-2 rounded bg-gray-100 shadow-lg shadow-sky-600/30"
+            >
+              PDF Upload page
+            </Link>
+          ) : (
+            <>
+              <Link to="/" className="cursor-pointer">
+                Home
+              </Link>
+              <Link to="/about" className="cursor-pointer">
+                About
+              </Link>
+              <Link to="/contact" className="cursor-pointer">
+                Contact Us
+              </Link>
+            </>
+          )}
         </ul>
         {!token ? (
           <button

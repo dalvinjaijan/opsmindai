@@ -7,8 +7,9 @@ const StoreContextProvider = (props) => {
     const url = import.meta.env.VITE_BACKEND_API;
     const [token, setToken] = useState("")
 
-  const [username, setUsername] = useState("")
+    const [username, setUsername] = useState("")
     const [role, setRole] = useState("user")
+    const [chats, setChats] = useState([]);
   
 
     useEffect(()=>{
@@ -27,7 +28,7 @@ const StoreContextProvider = (props) => {
     username,
     setUsername,
     role,
-    setRole
+    setRole,
   };
   
 
