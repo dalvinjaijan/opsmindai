@@ -6,7 +6,7 @@ import { generateEmbedding } from "../services/embeddingService.js";
 import Chunk from "../models/Chunk.js";
 import Document from "../models/document.js";
 
-import { uploadPDFToS3 } from "../config/s3Service.js";
+import { deletePDFfromS3, uploadPDFToS3 } from "../config/s3Service.js";
 
 export const uploadAndProcessPDF = async (req, res) => {
   try {
@@ -18,11 +18,8 @@ export const uploadAndProcessPDF = async (req, res) => {
     const s3Result = await uploadPDFToS3(req.file);
     console.log("s3 url",s3Result)
     const documentName = req.file.originalname;
-    const documentId = documentName.replace(".pdf", "");
 
     const savedDocument = await Document.create({
-
-      documentId,
 
       documentName,
 
@@ -49,7 +46,7 @@ export const uploadAndProcessPDF = async (req, res) => {
         const embedding = await generateEmbedding(chunk.text);
 
         await Chunk.create({
-          documentId,
+          documentId:savedDocument._id,
           documentName,
           text: chunk.text,
           embedding,
@@ -94,3 +91,37 @@ export const getAllDocuments = async (req, res) => {
     });
   }
 };
+
+export const deletePdf =async (req,res) => {
+  try {
+    const { id } = req.params
+
+    const document = await Document.findById(id)
+    if (!document) {
+      return res.status(404).json({
+        message: "Document not found"
+      });
+    }
+
+    await deletePDFfromS3(document.s3Key);
+
+    await Chunk.deleteMany({
+      documentId: document._id
+    });
+    await Document.findByIdAndDelete(id);
+
+    res.json({
+      message: "Document deleted successfully"
+    });
+
+    
+    console.log("id", id)
+    
+  } catch (error) {
+    console.log("err",error)
+    res.status(500).json({
+          success: false,
+      message: err.message
+    })
+  }
+}

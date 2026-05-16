@@ -1,6 +1,6 @@
 import s3 from "./s3.js";
 
-import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 
 export const uploadPDFToS3 = async (file) => {
 
@@ -25,4 +25,16 @@ export const uploadPDFToS3 = async (file) => {
     fileName,
     fileUrl
   };
+};
+export const deletePDFfromS3 = async (key) => {
+
+  const params = {
+    Bucket: process.env.AWS_BUCKET_NAME,
+
+    Key: key
+  };
+
+  await s3.send(
+    new DeleteObjectCommand(params)
+  );
 };

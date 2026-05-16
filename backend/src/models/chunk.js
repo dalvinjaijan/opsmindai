@@ -1,7 +1,11 @@
 import mongoose from "mongoose";
 
 const chunkSchema = new mongoose.Schema({
-  documentId: String,
+  documentId: {
+    type: mongoose.Schema.ObjectId,
+    ref: "Document",
+    required:true
+  },
   documentName: String,
 
   text: String,
