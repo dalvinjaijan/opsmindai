@@ -11,11 +11,11 @@ const Content = () => {
       
     return (
       <div className="w-full flex">
-        <div className="w-1/5 shadow-2xl border-r border-gray-300 p-10">
+        <div className="min-w-1/5 shadow-2xl border-r border-gray-300 p-10">
           <div className="flex justify-center items-center">
             <button
               type="button"
-              className="bg-blue-600 text-white px-15 py-2 flex gap-3 rounded-xl font-semibold cursor-pointer"
+              className="bg-blue-600 text-white px-15 py-2 flex gap-3 rounded font-semibold cursor-pointer"
             >
               <span className="text-xl">+</span>New Chat
             </button>

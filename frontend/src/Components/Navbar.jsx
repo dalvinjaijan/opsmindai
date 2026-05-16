@@ -24,25 +24,12 @@ const Navbar = ({ setShowLogin }) => {
       localStorage.removeItem("token");
       localStorage.removeItem("name");
       localStorage.removeItem("role");
-<<<<<<< HEAD
 
       setToken("");
       setRole("");
-
+      setUsername("");      
+      setToken("");
       setUsername("");
-=======
-      
-      setToken("");
-      setRole("");
-
-    setUsername("");
-      
-      
-    navigate("/");
-
-
-
->>>>>>> 0bd5f5669a4a1fd0c0e44eb1aab5a76c1b7eb6b4
 
       navigate("/");
     } catch (error) {
@@ -51,7 +38,7 @@ const Navbar = ({ setShowLogin }) => {
   };
 
   return (
-    <div className=" shadow-xl flex">
+    <div className=" shadow-xl flex w-full">
       <div className="left w-1/2">
         <img className="w-50 mx-20 " src={logo} alt="logo" />
       </div>

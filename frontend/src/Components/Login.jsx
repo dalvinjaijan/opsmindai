@@ -45,12 +45,8 @@ export default function Login({ setShowLogin }) {
 
       setUsername(localStorage.getItem("name"));
       if (role === "admin") {
-<<<<<<< HEAD
         setShowLogin(false);
         navigate("/adminpage");
-=======
-        navigate("/admin/adminpage");
->>>>>>> 0bd5f5669a4a1fd0c0e44eb1aab5a76c1b7eb6b4
       }
       else{
         setShowLogin(false);
