@@ -8,7 +8,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 
 import { logoutApi } from "../api/commonApi";
 
-const Navbar = ({ setShowLogin }) => {
+const Navbar = ({ setShowLogin, setShowProfile }) => {
   const { token, setToken, username, role, setUsername } =
     useContext(StoreContext);
 
@@ -85,7 +85,10 @@ const Navbar = ({ setShowLogin }) => {
 
             <div className="absolute left-0 hidden z-10 group-hover:flex gap-2 bg-white outline-1 rounded">
               <ul>
-                <li className="flex gap-1 p-3 hover:bg-sky-100 cursor-pointer">
+                <li
+                  onClick={() => setShowProfile(true)}
+                  className="flex gap-1 p-3 hover:bg-sky-100 cursor-pointer"
+                >
                   <FaUserCircle className="text-xl text-sky-500" />
                   <p>PROFILE</p>
                 </li>

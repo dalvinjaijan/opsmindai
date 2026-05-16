@@ -10,6 +10,7 @@ const StoreContextProvider = (props) => {
     const [username, setUsername] = useState("")
     const [role, setRole] = useState("user")
     const [chats, setChats] = useState([]);
+    const [usermail, SetUserEmail] = useState("");
   
 
     useEffect(()=>{
@@ -17,7 +18,7 @@ const StoreContextProvider = (props) => {
         setToken(localStorage.getItem("token"));
         setUsername(localStorage.getItem("name"))
         setRole(localStorage.getItem("role"))
-
+        SetUserEmail(localStorage.getItem("email"));
       }
     },[])
 
@@ -29,6 +30,8 @@ const StoreContextProvider = (props) => {
     setUsername,
     role,
     setRole,
+    SetUserEmail,
+    usermail
   };
   
 

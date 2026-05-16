@@ -23,7 +23,7 @@ const Documents = () => {
         }
     }
 
-   const handleDelete = async (id) => {
+  const handleDelete = async (id) => {
 
   const result = await Swal.fire({
     title: "Are you sure?",
@@ -44,7 +44,7 @@ const Documents = () => {
     const response = await api.delete(`/api/admin/deleteDocuments/${id}`);
     if (response.data.message === "Document deleted successfully") {
       setAllPdf((prev) =>
-  prev.filter((doc) => doc._id !== id)
+      prev.filter((doc) => doc._id !== id)
 )
     }
 

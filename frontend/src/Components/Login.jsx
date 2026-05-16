@@ -41,7 +41,9 @@ export default function Login({ setShowLogin }) {
       let role = response.data.role;
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("name", response.data.name);
+      localStorage.setItem("email", response.data.email);
       localStorage.setItem("role", role);
+      
 
       setUsername(localStorage.getItem("name"));
       if (role === "admin") {

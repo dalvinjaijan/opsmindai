@@ -43,7 +43,7 @@ const login = async(req,res)=> {
 
         
 
-    res.json({ token:accessToken, role: userDetails.role ,message:"user logged in successfully", name: userDetails.name});
+    res.json({ token:accessToken, role: userDetails.role ,message:"user logged in successfully", name: userDetails.name , email: userDetails.email});
 
   } catch (err) {
     res.status(500).json({ message: err.message });
