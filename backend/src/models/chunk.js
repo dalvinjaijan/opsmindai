@@ -18,4 +18,6 @@ const chunkSchema = new mongoose.Schema({
   chunkIndex: Number
 }, { timestamps: true });
 
-export default mongoose.model("Chunk", chunkSchema);
+const Chunk =mongoose.models.Chunk || mongoose.model("Chunk", chunkSchema);
+
+export default Chunk;

@@ -97,7 +97,7 @@ const Documents = () => {
             className="w-24"
           />
 
-          <p className="text-center font-medium break-words mt-3">
+          <p className="text-center font-medium mt-3">
             {data.documentName}
           </p>
 
