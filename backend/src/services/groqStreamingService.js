@@ -26,7 +26,7 @@ Answer ONLY from the provided context.
 
 If the answer is unavailable in the context say:
 
-"I don't know based on the provided documents."`
+"Sorry ,I don't know, the question is out of the context."`
         },
 
         {
