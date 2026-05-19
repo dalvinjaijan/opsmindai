@@ -8,6 +8,8 @@ import Document from "../models/document.js";
 import { searchRelevantChunks } from "../services/vectorSearchService.js";
 import { buildContext } from "../services/contextService.js";
 import { deletePDFfromS3, uploadPDFToS3 } from "../config/s3Service.js";
+import { streamGeminiResponse } from "../services/geminiStreamingService.js";
+
 
 export const uploadAndProcessPDF = async (req, res) => {
   try {
@@ -128,39 +130,3 @@ export const deletePdf =async (req,res) => {
 }
 
 
-export const askQuestion = async (req, res) => {
-
-  try {
-
-    const { question } = req.body;
-    console.log("req body",question)
-
-    //  Generate query embedding
-    const queryEmbedding = await generateEmbedding(question);
-
-    //  Retrieve relevant chunks
-    const chunks = await searchRelevantChunks(queryEmbedding);
-
-    //  Build context
-    const context = buildContext(chunks);
-
-    res.json({
-
-      success: true,
-
-      question,
-
-      context,
-
-      sources: chunks
-    });
-
-  } catch (err) {
-
-    console.log(err);
-
-    res.status(500).json({
-      message: err.message
-    });
-  }
-};

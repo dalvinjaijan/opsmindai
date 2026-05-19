@@ -5,6 +5,8 @@ import mongoose from "mongoose";
 import authRoute from "./routes/authRoute.js"
 import adminRoute from './routes/adminRoutes.js'
 import cookieParser from "cookie-parser"
+import chatRoute from './routes/chatRoute.js'
+
 
 dotenv.config()
 const app = express()
@@ -21,6 +23,7 @@ mongoose
   .catch((err) => console.log(err));
 
   app.use('/api/auth',authRoute)
-  app.use('/api/admin',adminRoute)
+app.use('/api/admin', adminRoute)
+  app.use("/api/chat", chatRoute);
 
 export default app 
