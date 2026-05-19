@@ -8,7 +8,6 @@ import Document from "../models/document.js";
 import { searchRelevantChunks } from "../services/vectorSearchService.js";
 import { buildContext } from "../services/contextService.js";
 import { deletePDFfromS3, uploadPDFToS3 } from "../config/s3Service.js";
-import { streamGeminiResponse } from "../services/geminiStreamingService.js";
 
 
 export const uploadAndProcessPDF = async (req, res) => {

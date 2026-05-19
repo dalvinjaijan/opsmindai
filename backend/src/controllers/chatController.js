@@ -1,6 +1,6 @@
 import { buildContext } from "../services/contextService.js";
 import { generateEmbedding } from "../services/embeddingService.js";
-import { streamGeminiResponse } from "../services/geminiStreamingService.js";
+import { streamGroqResponse } from "../services/groqStreamingService.js";
 import { searchRelevantChunks } from "../services/vectorSearchService.js";
 
 export const askQuestion = async (req, res) => {
@@ -40,7 +40,7 @@ export const askQuestion = async (req, res) => {
     );
 
     // Stream Gemini response
-    await streamGeminiResponse(
+   await streamGroqResponse(
       question,
       context,
       res
