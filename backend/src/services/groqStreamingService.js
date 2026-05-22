@@ -7,6 +7,8 @@ async (
   res
 ) => {
 
+  let fullAnswer = "";
+
   const completion =
     await groq.chat.completions.create({
 
@@ -26,7 +28,7 @@ Answer ONLY from the provided context.
 
 If the answer is unavailable in the context say:
 
-"Sorry ,I don't know, the question is out of the context."`
+"Sorry, the question seems out of the context."`
         },
 
         {
@@ -51,6 +53,8 @@ ${question}`
 
     if (!text) continue;
 
+    fullAnswer += text;
+
     res.write(
       `data: ${JSON.stringify({
         text
@@ -65,4 +69,6 @@ ${question}`
   );
 
   res.end();
+
+  return fullAnswer;
 };

@@ -2,7 +2,7 @@ import Chunk from "../models/chunk.js";
 
 export const searchRelevantChunks = async (queryEmbedding) => {
 
-  const results = await Chunk.aggregate([
+   const results = await Chunk.aggregate([
 
     {
       $vectorSearch: {
@@ -20,6 +20,26 @@ export const searchRelevantChunks = async (queryEmbedding) => {
     },
 
     {
+      $lookup: {
+
+        from: "documents",
+
+        localField: "documentId",
+
+        foreignField: "_id",
+
+        as: "document"
+      }
+    },
+
+    {
+      $unwind: {
+        path: "$document",
+        preserveNullAndEmptyArrays: true
+      }
+    },
+
+    {
       $project: {
 
         text: 1,
@@ -29,6 +49,10 @@ export const searchRelevantChunks = async (queryEmbedding) => {
         sectionTitle: 1,
 
         documentId: 1,
+
+        documentName: 1,
+
+        "document.pdfUrl": 1,
 
         score: {
           $meta: "vectorSearchScore"
